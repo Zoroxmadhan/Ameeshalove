@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday My Ameesha 💖</title>
+
+<!-- Cute Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+
+  /* 💖 Background Image */
+  background: url('https://i.imgur.com/fnZBvna.jpeg') no-repeat center center/cover;
+  
+  color: #fff;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Overlay for readability */
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+.container {
+  padding: 30px;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3em;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  color: pink;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(0);}
+  100% {transform: translateY(-100vh);}
+}
+
+/* Cards (Glass Effect) */
+.card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 20px;
+  margin: 20px auto;
+  max-width: 600px;
+}
+
+/* Buttons */
+.btn {
+  background: white;
+  color: #ff4d6d;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  margin: 10px;
+  font-weight: bold;
+}
+
+/* Game */
+.box {
+  width: 80px;
+  height: 80px;
+  background: #fff;
+  display: inline-block;
+  margin: 10px;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Gallery */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.gallery img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.1);
+}
+
+/* Lightbox */
+#lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+#lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 20px;
+}
+
+/* 💬 Cute Paragraph Styling */
+.love-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.5em;
+  line-height: 1.8;
+  color: #ffe6eb;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎉 Happy Birthday My Ameesha 💖</h1>
+
+<div class="card">
+  <p>Click the buttons below for surprises 😚</p>
+
+  <button class="btn" onclick="showLove()">💌 Secret Message</button>
+  <button class="btn" onclick="startGame()">🎮 Play Mini Game</button>
+</div>
+
+<div id="loveMsg" class="card hidden">
+  <p>You are the most beautiful part of my life 💖<br>
+  I’m so lucky to have you 🥺</p>
+</div>
+
+<!-- Game -->
+<div id="game" class="hidden">
+  <h2>Catch the Love 💕</h2>
+  <p>Click the boxes and find the ❤️</p>
+  <div id="boxes"></div>
+</div>
+
+<!-- Gallery -->
+<div class="card">
+  <h2>📸 Our Memories 💖</h2>
+  <div class="gallery">
+    <img src="https://i.imgur.com/ULmplkj.jpeg" onclick="openLightbox(this)">
+    <img src="https://i.imgur.com/7hdgt50.png" onclick="openLightbox(this)">
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img">
+</div>
+
+<!-- Final Message -->
+<div class="card">
+<h2>💖 A Special Message For You 💖</h2>
+
+<p class="love-text">
+Happy Birthday, My Wifeyy<br><br>
+
+Today is a special day, not just because it's your birthday, but because the world was blessed with someone as beautiful, strong, and special as you. I want you to know that even if things aren't perfect right now, your life means so much to me and to everyone around you. You are truly one of a kind, and I thank God every day for bringing you into my life.<br><br>
+
+I love you so much, and I mean that from the deepest part of my heart. No matter what life brings, I'll always be here to support you, to care for you, and to walk this journey with you. You are not alone, and you'll never be alone I'm with you, always.<br><br>
+
+My prayer for you today is that God blesses you with peace, joy, and strength to overcome every challenge. May He open doors that no one can shut, and may your heart be filled with hope, happiness, and love not just today, but always.<br><br>
+
+Please don't ever forget how special you are. You're a light, even when you don't feel it. You inspire more than you know, and I believe in you endlessly.<br><br>
+
+Enjoy your day, my queen. You deserve the very best.<br><br>
+
+With all my love Yours Madhan 💖
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+// Floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 500);
+
+// Secret message
+function showLove() {
+  document.getElementById("loveMsg").classList.toggle("hidden");
+}
+
+// Mini game
+function startGame() {
+  const game = document.getElementById("game");
+  const boxes = document.getElementById("boxes");
+  game.classList.remove("hidden");
+  boxes.innerHTML = "";
+
+  let correct = Math.floor(Math.random() * 6);
+
+  for (let i = 0; i < 6; i++) {
+    let box = document.createElement("div");
+    box.className = "box";
+
+    box.onclick = () => {
+      if (i === correct) {
+        box.innerHTML = "❤️";
+        alert("You found my heart 😚💖");
+      } else {
+        box.innerHTML = "💔";
+      }
+    };
+
+    boxes.appendChild(box);
+  }
+}
+
+// Lightbox
+function openLightbox(img) {
+  document.getElementById("lightbox").style.display = "flex";
+  document.getElementById("lightbox-img").src = img.src;
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
